@@ -1,108 +1,43 @@
-# Renginal — Website
+# INAL München
 
-Premium-Website für **Renginal** (Inal Unfallinstandsetzung + Fahrzeuglackierung), München.
+Die Seite wird mit Next.js 14 und React 18 statisch für [GitHub Pages](https://websitespages.github.io/SercanWerkstatt/) gebaut. Bilder und Schriften liegen im Projekt. Für die Kontaktaufnahme stehen Telefon, E-Mail und ein Link zur Routenplanung bereit.
 
-## Tech-Stack
+## Lokal starten
 
-- **Next.js 14** (App Router)
-- **React 18**
-- **Tailwind CSS 3.4**
-- **Framer Motion 11**
-- **TypeScript**
+Mit der im GitHub-Workflow verwendeten Node-Version 20 im Projektordner ausführen.
 
-## Starten
-
-```bash
-# Dependencies installieren
-npm install
-
-# Dev-Server starten
+```sh
+npm ci
 npm run dev
 ```
 
-Öffne [http://localhost:3000](http://localhost:3000).
+Die lokale Seite ist unter [localhost:3000/SercanWerkstatt/](http://localhost:3000/SercanWerkstatt/) erreichbar.
 
-## Produktions-Build
+## Änderungen prüfen
 
-```bash
+```sh
 npm run build
-npm start
 ```
 
-## Bilder ersetzen
+Der Export liegt in `out/`. Bei einer lokalen Vorschau des Exports muss dieses Verzeichnis unter `/SercanWerkstatt/` erreichbar sein. Den Pfad legt `next.config.mjs` fest. Die Funktion `asset()` in `lib/inal/asset.ts` verwendet denselben Pfad für nachgeladene Fotos und die Motorhaube.
 
-Die Galerie-Sektion (`components/Gallery.tsx`) verwendet aktuell CSS-Gradient-Platzhalter.
-Ersetze diese mit echten Werkstattfotos:
+- Unter `#start` vorwärts und rückwärts scrollen. Die Haube soll sich vor dem Radwechsel schließen.
+- Unter `#vergleich` alle drei Motive aufrufen und den Regler auch in der Großansicht bewegen.
+- Unter `#galerie` beide Fahrzeuge drehen, eine Kategorie auswählen und die Fotos durchblättern.
+- Unter `#kontakt` die Telefon-, E-Mail- und Anfahrtslinks kontrollieren.
 
-1. Bilder in `/public/images/` ablegen
-2. In `Gallery.tsx` die Gradient-`<div>`-Elemente durch `<Image>`-Komponenten ersetzen:
+## Dateien bearbeiten
 
-```tsx
-import Image from 'next/image'
+| Bereich | Dateien |
+| --- | --- |
+| Reihenfolge, Metadaten und strukturierte Daten | `app/page.tsx`, `app/layout.tsx` |
+| Texte, Kontaktdaten und Seitenelemente | `components/inal/` |
+| Gestaltung und mobile Ansichten | `app/inal.css`, `app/projekte.css` |
+| Scrollanimation und Motorhaube | `lib/inal/animation.js`, `hood.js`, `mesh.js` |
+| Bildvergleich und Fahrzeugansichten | `lib/inal/projekte.js` |
+| Navigation, Galerie und Dialoge | `lib/inal/app.js` |
+| Bilder und Schriftlizenz | `public/inal/` |
 
-<Image
-  src="/images/gallery-1.jpg"
-  alt="Lackierung vorher/nachher"
-  fill
-  className="object-cover"
-/>
-```
+## Veröffentlichung
 
-### Empfohlene Bilder
-
-| Nr. | Motiv                          | Dateiname-Vorschlag     |
-| --- | ------------------------------ | ----------------------- |
-| 1   | Lackierung — Vorher / Nachher  | `gallery-lack.jpg`      |
-| 2   | Karosseriearbeit Detail        | `gallery-karosserie.jpg`|
-| 3   | Felgenaufbereitung             | `gallery-felgen.jpg`    |
-| 4   | Werkstatt-Impression           | `gallery-werkstatt.jpg` |
-| 5   | Detailarbeit Lack              | `gallery-detail.jpg`    |
-| 6   | Fahrzeugübergabe               | `gallery-uebergabe.jpg` |
-
-## Google Maps
-
-Die Karte in `components/Location.tsx` verwendet eine generische Embed-URL.
-Für eine exakte Kartenmarkierung:
-
-1. Google Maps öffnen → Adresse suchen → "Teilen" → "Karte einbetten"
-2. Den `src`-Wert des `<iframe>` in `Location.tsx` ersetzen
-
-## Öffnungszeiten
-
-In `components/Contact.tsx` sind die Öffnungszeiten als Platzhalter hinterlegt.
-Echte Zeiten dort eintragen.
-
-## Struktur
-
-```
-app/
-  layout.tsx        Fonts, Metadata, Schema.org
-  page.tsx          Hauptseite (Single-Page)
-  globals.css       CSS-Variablen, Overlays, Utilities
-
-components/
-  Navigation.tsx    Mobile Hamburger + Desktop-Nav
-  Hero.tsx          Cinematic Hero mit layered Motion
-  QuickActions.tsx  Anrufen / Route / E-Mail Buttons
-  Services.tsx      6 Leistungs-Cards mit 3D-Tilt
-  WhyRenginal.tsx   Vertrauens-Sektion
-  Process.tsx       4-Schritte Timeline
-  Gallery.tsx       Bild-Galerie mit Reveal-Effekten
-  Location.tsx      Adresse + Kartenbereich
-  Contact.tsx       Kontaktdaten (kein Formular)
-  Footer.tsx        Minimaler Footer
-  MobileActionBar.tsx  Sticky Aktionsleiste
-
-  ui/
-    SplitText.tsx      Zeichenweise Text-Animation
-    MagneticButton.tsx Magnetischer Hover-Effekt
-    RevealSection.tsx  Scroll-gesteuerte Reveals
-    ServiceCard.tsx    3D-Tilt Service-Karte
-```
-
-## 3D-Modell
-
-Das Showcar in der Film-Sektion ist ein **komplett prozedural erzeugter GT**
-(`lib/buildShowcar.ts`): extrudierte Kurvenprofile mit echten Radlauf-Ausschnitten,
-einzeln animierbare Teile (Haube, Türen, Heckdeckel, Räder) und ein Lack-Shader für
-die Lack-Welle. Kein Modell-Download, keine fremden Assets, keine Lizenzfragen.
+Der Workflow in `.github/workflows/deploy.yml` baut bei einem Push auf `main` die Seite und veröffentlicht den Inhalt von `out/`. Auf einem Arbeitsbranch können Änderungen vor der Veröffentlichung geprüft werden. Der Workflow lässt sich auch manuell auslösen.

@@ -1,7 +1,10 @@
+const basePath = '/SercanWerkstatt'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
-  basePath: '/SercanWerkstatt',
+  basePath,
+  env: { NEXT_PUBLIC_SITE_BASE: basePath },
   images: { unoptimized: true },
 }
 

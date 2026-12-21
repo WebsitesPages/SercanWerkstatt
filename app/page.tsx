@@ -1,35 +1,31 @@
-import Navigation from '@/components/Navigation'
-import Hero from '@/components/Hero'
-import QuickActions from '@/components/QuickActions'
-import CarStory from '@/components/CarStory'
-import Services from '@/components/Services'
-import WhyRenginal from '@/components/WhyRenginal'
-import Process from '@/components/Process'
-import Gallery from '@/components/Gallery'
-import Location from '@/components/Location'
-import Contact from '@/components/Contact'
-import Footer from '@/components/Footer'
-import MobileActionBar from '@/components/MobileActionBar'
+import Icons from '@/components/inal/Icons'
+import Header from '@/components/inal/Header'
+import CarStory from '@/components/inal/CarStory'
+import Comparison from '@/components/inal/Comparison'
+import Services from '@/components/inal/Services'
+import Workshop from '@/components/inal/Workshop'
+import Gallery from '@/components/inal/Gallery'
+import Contact from '@/components/inal/Contact'
+import Footer from '@/components/inal/Footer'
+import Dialogs from '@/components/inal/Dialogs'
+import Interactions from '@/components/inal/Interactions'
 
 export default function Home() {
   return (
     <>
-      <Navigation />
-
+      <Icons />
+      <Header />
       <main>
-        <Hero />
-        <QuickActions />
         <CarStory />
+        <Comparison />
         <Services />
-        <WhyRenginal />
-        <Process />
+        <Workshop />
         <Gallery />
-        <Location />
         <Contact />
       </main>
-
       <Footer />
-      <MobileActionBar />
+      <Dialogs />
+      <Interactions />
     </>
   )
 }
