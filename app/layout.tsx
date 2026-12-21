@@ -1,48 +1,32 @@
-import type { Metadata } from 'next'
-import { Antonio, Barlow } from 'next/font/google'
-import './globals.css'
+import type { Metadata, Viewport } from 'next'
+import { asset } from '@/lib/inal/asset'
+import './inal.css'
+import './projekte.css'
 
-/* ── Fonts ─────────────────────────────────────────── */
-const antonio = Antonio({
-  subsets: ['latin'],
-  variable: '--font-antonio',
-  display: 'swap',
-})
+const title = 'INAL München – Karosserie, Lackierung und Kfz-Service'
+const description =
+  'INAL in München – Unfallinstandsetzung, Lackierung, Felgenreparatur und Kfz-Service in der Tagetesstraße 7. Telefon 089 356 572 85.'
 
-const barlow = Barlow({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-barlow',
-  display: 'swap',
-})
-
-/* ── Metadata & SEO ────────────────────────────────── */
 export const metadata: Metadata = {
-  title: 'Inal — Unfallinstandsetzung & Fahrzeuglackierung in München',
-  description:
-    'Ihr Experte für Unfallinstandsetzung, Fahrzeuglackierung, Felgenservice und Achsvermessung in München. Professionelle Karosseriearbeiten mit höchstem Qualitätsanspruch. Tagetesstraße 7, 80935 München.',
-  keywords:
-    'Kfz-Werkstatt München, Unfallinstandsetzung München, Fahrzeuglackierung, Karosserie, Lackierung, Felgenservice, Gutachten, Achsvermessung, Inal',
-  openGraph: {
-    title: 'Inal — Unfallinstandsetzung & Fahrzeuglackierung München',
-    description:
-      'Professionelle Karosseriearbeiten und Lackierungen in München. Qualität, Präzision und persönlicher Service.',
-    type: 'website',
-    locale: 'de_DE',
-    siteName: 'Inal',
-  },
+  title,
+  description,
+  icons: { icon: asset('icon.svg') },
+  openGraph: { title, description, type: 'website', locale: 'de_DE', siteName: 'INAL' },
   robots: 'index, follow',
-  other: {
-    'geo.region': 'DE-BY',
-    'geo.placename': 'München',
-  },
+  other: { 'geo.region': 'DE-BY', 'geo.placename': 'München' },
 }
 
-/* ── Schema.org structured data ────────────────────── */
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#090a0d',
+}
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'AutoRepair',
-  name: 'Inal — Inal Unfallinstandsetzung + Fahrzeuglackierung',
+  name: 'INAL Unfallinstandsetzung und Fahrzeuglackierung',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Tagetesstraße 7',
@@ -58,22 +42,24 @@ const jsonLd = {
   },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" className={`${antonio.variable} ${barlow.variable}`}>
+    <html lang="de">
       <head>
+        <link rel="preload" href={asset('closed.webp')} as="image" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <noscript>
+          <style>
+            {
+              '.tip,.enlarge,.jobs,.dots,.filters,.pager,.rotate-hint,.divider,.split input,.peek{display:none!important} #start{height:100svh}.stage{position:relative}.steps,.zoom span,.foot button{display:none}'
+            }
+          </style>
+        </noscript>
       </head>
-      <body className="font-body noise-overlay scanline-overlay">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   )
 }
